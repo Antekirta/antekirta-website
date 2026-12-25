@@ -1,0 +1,4 @@
+url: https://antekirta.github.io
+baseurl: /antekirta-website
+exclude:
+  - README.md

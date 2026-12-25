@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -209,36 +211,23 @@
     <section id="writing" class="section">
       <div class="section-head"><h2>Writing</h2></div>
       <div class="writing-grid">
+        {% assign writing_categories = "engineering,personal" | split: "," %}
+        {% for category in writing_categories %}
         <div class="writing-group">
+          {% if category == "engineering" %}
           <h3 class="overline">Engineering articles</h3>
-          <details class="entry">
-            <summary><span class="entry-title">Where a retry belongs</span><span class="meta">Architecture</span></summary>
-            <div class="prose"><p>A delivery service can fail after the receiver has finished its work but before the sender receives a response. The sender sees a timeout. The receiver may already have sent an invoice or moved a shipment.</p><p>Give each delivery a stable identifier and record the result alongside the work it triggers. If the same delivery comes back, the receiver can return the recorded result. Set a retry budget and keep the final failure visible so an operator can decide whether to replay it.</p></div>
-          </details>
-          <details class="entry">
-            <summary><span class="entry-title">A better handoff starts on Tuesday</span><span class="meta">Engineering practice</span></summary>
-            <div class="prose"><p>On Tuesday, ask the incoming on-call engineer to walk through one real alert from last week. Let them follow the runbook while you listen. Write down the names and steps they have to ask you about.</p><p>Fix those gaps during the week and have them repeat the walkthrough before the rotation changes. The short exercise tests whether the next person can find what they need while there’s still time to help.</p></div>
-          </details>
-          <details class="entry">
-            <summary><span class="entry-title">Reading before rendering</span><span class="meta">Frontend</span></summary>
-            <div class="prose"><p>Before I add a client-side feature to a reading page, I open the page on a narrow screen and use the keyboard to move through it. I check where the headings land, whether focus is visible, and whether the text stays readable when the font size goes up.</p><p>Native HTML often covers the interaction I need. A disclosure can open a note while preserving the reader’s place in the surrounding text. CSS handles the layout, leaving JavaScript for features that need it.</p></div>
-          </details>
-        </div>
-        <div class="writing-group">
+          {% else %}
           <h3 class="overline">Personal essays</h3>
+          {% endif %}
+          {% assign posts = site.posts | where: "category", category %}
+          {% for post in posts %}
           <details class="entry">
-            <summary><span class="entry-title">The second firing</span><span class="meta">Ceramics</span></summary>
-            <div class="prose"><p>My first bowl from the second firing had a spot on its lip where the glaze had pulled away. I set it at the back of the cupboard until one morning I ran out of clean dishes and filled it with olives.</p><p>By the end of the week it was by the stove holding salt. My thumb knows exactly where the glaze ends now.</p></div>
+            <summary><span class="entry-title">{{ post.title | escape }}</span><span class="meta">{{ post.topic | escape }}</span></summary>
+            <div class="prose">{{ post.content }}</div>
           </details>
-          <details class="entry">
-            <summary><span class="entry-title">Athens before seven</span><span class="meta">Walking</span></summary>
-            <div class="prose"><p>I leave before the heat gathers in the pavement. On the way up the hill, a baker stacks empty trays outside and the same dog inspects the same three trees.</p><p>By the time I come down, the baker has replaced the trays with two chairs. I stop for a coffee if one of them is empty.</p></div>
-          </details>
-          <details class="entry">
-            <summary><span class="entry-title">On borrowing books</span><span class="meta">Reading</span></summary>
-            <div class="prose"><p>A friend lent me a book with an old train ticket tucked between two chapters. I read past the ticket the first night and spent the next morning wondering which part of the trip had made her put the book down.</p><p>When I returned it, I left the ticket where I had found it. She opened straight to it and told me the rest of the story.</p></div>
-          </details>
+          {% endfor %}
         </div>
+        {% endfor %}
       </div>
     </section>
 
