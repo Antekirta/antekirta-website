@@ -1,0 +1,10 @@
+<ul class="post-list" role="list">
+  {% for post in include.posts %}
+  <li class="entry">
+    <a href="{{ post.url | relative_url }}">
+      <span class="entry-title">{{ post.title | escape }}</span>
+      {% if post.topic %}<span class="meta">{{ post.topic | escape }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>

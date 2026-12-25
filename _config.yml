@@ -1,5 +1,12 @@
 repository: Antekirta/antekirta-website
 url: https://antekirta.github.io
 baseurl: /antekirta-website
+permalink: /blog/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 exclude:
   - README.md

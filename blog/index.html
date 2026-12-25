@@ -1,0 +1,9 @@
+---
+layout: journal
+title: Blog
+permalink: /blog/
+---
+<header class="journal-header">
+  <h1>{{ page.title | escape }}</h1>
+</header>
+{% include post-list.html posts=site.posts %}
